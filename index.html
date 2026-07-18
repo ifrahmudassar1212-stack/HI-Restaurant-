@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HI Restaurant | Fine Food, Delivered</title>
+<meta name="description" content="HI Restaurant — fast food, Italian, Thai and desserts, crafted fresh and delivered to your door.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Work+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+.hero{
+  position:relative;min-height:86vh;display:flex;align-items:center;
+  background:
+    linear-gradient(180deg,rgba(34,27,20,.35),rgba(34,27,20,.85)),
+    url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=1600&q=80') center/cover;
+  color:#F4EADA;
+}
+.hero-inner{max-width:680px;padding:0 28px}
+.hero .eyebrow{color:var(--gold)}
+.hero h1{font-size:clamp(38px,6vw,64px);color:#fff;line-height:1.05;margin-bottom:20px}
+.hero p{color:#E7D9C4;font-size:18px;max-width:520px;margin-bottom:32px}
+.hero-ctas{display:flex;gap:14px;flex-wrap:wrap}
+.stats{display:flex;gap:40px;margin-top:56px;flex-wrap:wrap}
+.stat b{display:block;font-family:'Fraunces',serif;font-size:30px;color:var(--gold)}
+.stat span{font-size:13px;color:#C9B99C;font-family:'IBM Plex Mono',monospace;letter-spacing:.04em}
+
+.cat-card{
+  position:relative;border-radius:var(--radius);overflow:hidden;height:220px;
+  display:flex;align-items:flex-end;padding:20px;color:#fff;text-decoration:none;
+  box-shadow:var(--shadow-sm);
+}
+.cat-card::before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(34,27,20,.05),rgba(34,27,20,.82))}
+.cat-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+.cat-card span{position:relative;z-index:1;font-family:'Fraunces',serif;font-size:22px;font-weight:600}
+.cat-card small{position:relative;z-index:1;font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--gold);letter-spacing:.06em;display:block;margin-top:4px}
+
+.dish-price{font-family:'IBM Plex Mono',monospace;color:var(--clay);font-weight:700;font-size:15px}
+.dish-row{display:flex;justify-content:space-between;align-items:center;margin-top:12px}
+
+.quote-card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:26px}
+.quote-card p{color:var(--ink);font-style:italic;font-size:15.5px}
+.quote-name{font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--muted)}
+
+.cta-band{
+  background:linear-gradient(135deg,var(--espresso),#3a2c1e);color:#F4EADA;border-radius:20px;
+  padding:56px 40px;text-align:center;margin:0 28px;
+}
+.cta-band h2{color:#fff}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="nav-inner">
+    <a class="brand" href="index.html"><span class="mark">◆</span>HI Restaurant</a>
+    <button class="nav-toggle" onclick="toggleNav()" aria-label="Toggle navigation">☰</button>
+    <ul class="nav-links" id="navLinks">
+      <li><a class="current" href="index.html">Home</a></li>
+      <li><a href="menu.html">Menu</a></li>
+      <li><a href="auth.html">Login / Register</a></li>
+      <li><a href="feedback.html">Feedback</a></li>
+    </ul>
+    <a class="nav-cart" href="cart.html">🛒 Cart <span class="badge" id="cartBadge">0</span></a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+    <span class="eyebrow mono">Est. flavor, no compromise</span>
+    <h1>Good food finds you faster.</h1>
+    <p>Fast food, Italian, Thai and desserts — cooked to order and on your table in under 30 minutes. Real ingredients, real kitchens, no shortcuts.</p>
+    <div class="hero-ctas">
+      <a class="btn btn-primary" href="menu.html">View Full Menu</a>
+      <a class="btn btn-ghost-light" href="auth.html">Create an Account</a>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>4.9★</b><span>2,300+ REVIEWS</span></div>
+      <div class="stat"><b>25 MIN</b><span>AVG. DELIVERY</span></div>
+      <div class="stat"><b>40+</b><span>DISHES ON MENU</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <span class="eyebrow center" style="display:block">Browse by craving</span>
+    <h2 class="center" style="margin-bottom:40px">Four kitchens, one address</h2>
+    <div class="grid grid-4">
+      <a class="cat-card" href="menu.html#fastfood">
+        <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=600&q=80" alt="Fast food">
+        <span>Fast Food<small>Burgers &amp; fries</small></span>
+      </a>
+      <a class="cat-card" href="menu.html#italian">
+        <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=600&q=80" alt="Italian food">
+        <span>Italian<small>Pizza &amp; pasta</small></span>
+      </a>
+      <a class="cat-card" href="menu.html#thai">
+        <img src="https://images.unsplash.com/photo-1559847844-5315695dadae?auto=format&fit=crop&w=600&q=80" alt="Thai food">
+        <span>Thai<small>Wok-fired classics</small></span>
+      </a>
+      <a class="cat-card" href="menu.html#dessert">
+        <img src="https://images.unsplash.com/photo-1551024506-0bccd828d307?auto=format&fit=crop&w=600&q=80" alt="Desserts">
+        <span>Desserts<small>Sweet finishes</small></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="section-tight">
+  <div class="wrap">
+    <span class="eyebrow">Guest favorites</span>
+    <h2 style="margin-bottom:36px">Popular right now</h2>
+    <div class="grid grid-3" id="popular">
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=600&q=80" alt="Classic Smash Burger">
+        <div class="card-body">
+          <span class="tag">Fast Food</span>
+          <h3>Classic Smash Burger</h3>
+          <p style="margin:0">Double smashed patty, aged cheddar, house sauce.</p>
+          <div class="dish-row">
+            <span class="dish-price mono">$8.99</span>
+            <button class="btn btn-primary" style="padding:9px 18px" onclick="addToCart('Classic Smash Burger', this)">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=600&q=80" alt="Margherita Pizza">
+        <div class="card-body">
+          <span class="tag">Italian</span>
+          <h3>Margherita Pizza</h3>
+          <p style="margin:0">San Marzano tomato, fior di latte, torn basil.</p>
+          <div class="dish-row">
+            <span class="dish-price mono">$12.99</span>
+            <button class="btn btn-primary" style="padding:9px 18px" onclick="addToCart('Margherita Pizza', this)">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1559847844-5315695dadae?auto=format&fit=crop&w=600&q=80" alt="Pad Thai">
+        <div class="card-body">
+          <span class="tag">Thai</span>
+          <h3>Pad Thai</h3>
+          <p style="margin:0">Rice noodles, tamarind, crushed peanut, lime.</p>
+          <div class="dish-row">
+            <span class="dish-price mono">$11.50</span>
+            <button class="btn btn-primary" style="padding:9px 18px" onclick="addToCart('Pad Thai', this)">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-tight">
+  <div class="cta-band">
+    <span class="badge-soft">Limited time</span>
+    <h2 style="margin:16px 0 12px">Free delivery on your first order</h2>
+    <p style="color:#D9CBB8;max-width:480px;margin:0 auto 24px">Create an account in under a minute and your first delivery is on us.</p>
+    <a class="btn btn-primary" href="auth.html">Sign Up Free</a>
+  </div>
+</section>
+
+
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h4>HI Restaurant</h4>
+        <p style="color:#A9967E;font-size:14px">Fast food, Italian, Thai and desserts — cooked fresh, delivered fast.</p>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <a href="index.html">Home</a>
+        <a href="menu.html">Menu</a>
+        <a href="feedback.html">Feedback</a>
+      </div>
+      <div>
+        <h4>Account</h4>
+        <a href="auth.html">Login</a>
+        <a href="auth.html">Register</a>
+        <a href="cart.html">My Cart</a>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <a href="tel:+920000000000">+92 (302) 108-5409</a>
+        <a href="mailto:hello@hirestaurant.com">hirai@hirestaurant.com</a>
+      </div>
+    </div>
+    <div class="footer-bottom">© 2026 HI Restaurant. All rights reserved.</div>
+  </div>
+</footer>
+
+<div id="toast-region"></div>
+<script src="common.js"></script>
+<script>
+let cartCount = 0;
+function addToCart(name, btn){
+  cartCount++;
+  document.getElementById('cartBadge').textContent = cartCount;
+  toast(name + ' added to cart');
+}
+</script>
+</body>
+</html>

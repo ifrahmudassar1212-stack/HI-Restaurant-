@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Login / Register | HI Restaurant</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Work+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+.auth-shell{
+  min-height:calc(100vh - 73px);display:flex;align-items:center;justify-content:center;padding:50px 20px;
+  background:
+    radial-gradient(circle at 15% 10%, rgba(192,138,40,.10), transparent 45%),
+    radial-gradient(circle at 85% 90%, rgba(140,59,46,.10), transparent 45%),
+    var(--cream);
+}
+.auth-card{
+  width:100%;max-width:440px;background:var(--paper);border:1px solid var(--line);
+  border-radius:20px;box-shadow:var(--shadow);padding:40px 38px 34px;
+}
+.auth-card .eyebrow{text-align:center;display:block}
+.auth-card h1{text-align:center;font-size:28px;margin-bottom:6px}
+.auth-sub{text-align:center;color:var(--muted);font-size:14.5px;margin-bottom:26px}
+.tabs{display:flex;background:var(--cream);border-radius:999px;padding:5px;margin-bottom:28px;border:1px solid var(--line)}
+.tabs button{
+  flex:1;padding:11px 0;border:none;background:transparent;border-radius:999px;cursor:pointer;
+  font-weight:600;font-size:14.5px;color:var(--muted);transition:all .2s;
+}
+.tabs button.active{background:var(--ink);color:var(--paper)}
+form.auth-form{display:none}
+form.auth-form.show{display:block}
+.pw-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:420px){.pw-row{grid-template-columns:1fr}}
+.strength{height:4px;border-radius:2px;background:var(--line);margin-top:8px;overflow:hidden}
+.strength i{display:block;height:100%;width:0%;background:var(--clay);transition:width .25s,background .25s}
+.divider-row{display:flex;align-items:center;gap:12px;margin:22px 0;color:var(--muted);font-size:13px}
+.divider-row .line{flex:1;height:1px;background:var(--line)}
+.social{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.social button{
+  padding:11px;border:1.5px solid var(--line);background:var(--paper);border-radius:10px;
+  cursor:pointer;font-weight:600;font-size:14px;color:var(--ink);
+}
+.social button:hover{border-color:var(--gold)}
+.switch-line{text-align:center;margin-top:22px;font-size:14px;color:var(--muted)}
+.switch-line a{color:var(--gold-dark);font-weight:600;text-decoration:none;cursor:pointer}
+.back-home{display:block;text-align:center;margin-top:14px;font-size:13px;color:var(--muted);text-decoration:none}
+.back-home:hover{color:var(--ink)}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="nav-inner">
+    <a class="brand" href="index.html"><span class="mark">◆</span>HI Restaurant</a>
+    <button class="nav-toggle" onclick="toggleNav()" aria-label="Toggle navigation">☰</button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="menu.html">Menu</a></li>
+      <li><a class="current" href="auth.html">Login / Register</a></li>
+      <li><a href="feedback.html">Feedback</a></li>
+    </ul>
+    <a class="nav-cart" href="cart.html">🛒 Cart <span class="badge" id="cartBadge">0</span></a>
+  </div>
+</header>
+
+<div class="auth-shell">
+  <div class="auth-card">
+    <span class="eyebrow">HI Restaurant Account</span>
+    <h1 id="cardTitle">Welcome back</h1>
+    <p class="auth-sub" id="cardSub">Sign in to continue ordering.</p>
+
+    <div class="tabs">
+      <button id="tabLogin" class="active" onclick="switchTab('login')">Login</button>
+      <button id="tabRegister" onclick="switchTab('register')">Register</button>
+    </div>
+
+    <!-- LOGIN -->
+    <form class="auth-form show" id="loginForm" novalidate>
+      <div class="field" id="fLoginEmail">
+        <label for="loginEmail">Email Address</label>
+        <input type="email" id="loginEmail" placeholder="you@example.com" required>
+        <div class="field-error">Enter a valid email address.</div>
+      </div>
+      <div class="field" id="fLoginPass">
+        <label for="loginPass">Password</label>
+        <input type="password" id="loginPass" placeholder="Enter your password" required>
+        <div class="field-error">Password must be at least 6 characters.</div>
+      </div>
+      <label style="display:flex;align-items:center;gap:8px;font-size:13.5px;color:var(--muted);font-weight:400;margin-bottom:18px">
+        <input type="checkbox" style="width:auto"> Remember me
+      </label>
+      <button type="submit" class="btn btn-primary btn-block">Login</button>
+    </form>
+
+    <!-- REGISTER -->
+    <form class="auth-form" id="registerForm" novalidate>
+      <div class="field" id="fName">
+        <label for="regName">Full Name</label>
+        <input id="regName" placeholder="Jordan Lee" required>
+        <div class="field-error">Enter your full name (at least 3 characters).</div>
+      </div>
+      <div class="field" id="fEmail">
+        <label for="regEmail">Email Address</label>
+        <input type="email" id="regEmail" placeholder="you@example.com" required>
+        <div class="field-error">Enter a valid email address.</div>
+      </div>
+      <div class="field" id="fPhone">
+        <label for="regPhone">Phone Number</label>
+        <input id="regPhone" placeholder="e.g. 03001234567" required>
+        <div class="field-error">Enter a valid phone number (10+ digits).</div>
+      </div>
+      <div class="pw-row">
+        <div class="field" id="fPass">
+          <label for="regPass">Password</label>
+          <input type="password" id="regPass" placeholder="Min. 6 characters" required oninput="checkStrength()">
+          <div class="strength"><i id="strengthBar"></i></div>
+          <div class="field-error">Password must be at least 6 characters.</div>
+        </div>
+        <div class="field" id="fCPass">
+          <label for="regCPass">Confirm Password</label>
+          <input type="password" id="regCPass" placeholder="Repeat password" required>
+          <div class="field-error">Passwords do not match.</div>
+        </div>
+      </div>
+      <button type="submit" class="btn btn-primary btn-block">Create Account</button>
+    </form>
+
+    <div class="divider-row"><span class="line"></span>or continue with<span class="line"></span></div>
+    <div class="social">
+      <button type="button" onclick="toast('Google sign-in is a demo only')">Google</button>
+      <button type="button" onclick="toast('Facebook sign-in is a demo only')">Facebook</button>
+    </div>
+
+    <div class="switch-line" id="switchLine">Don't have an account? <a onclick="switchTab('register')">Register</a></div>
+    <a class="back-home" href="index.html">← Back to Home</a>
+  </div>
+</div>
+
+<div id="toast-region"></div>
+<script src="common.js"></script>
+<script>
+function switchTab(which){
+  const loginForm = document.getElementById('loginForm');
+  const registerForm = document.getElementById('registerForm');
+  const tabLogin = document.getElementById('tabLogin');
+  const tabRegister = document.getElementById('tabRegister');
+  const title = document.getElementById('cardTitle');
+  const sub = document.getElementById('cardSub');
+  const switchLine = document.getElementById('switchLine');
+
+  if(which === 'login'){
+    loginForm.classList.add('show'); registerForm.classList.remove('show');
+    tabLogin.classList.add('active'); tabRegister.classList.remove('active');
+    title.textContent = 'Welcome back';
+    sub.textContent = 'Sign in to continue ordering.';
+    switchLine.innerHTML = 'Don\'t have an account? <a onclick="switchTab(\'register\')">Register</a>';
+  } else {
+    registerForm.classList.add('show'); loginForm.classList.remove('show');
+    tabRegister.classList.add('active'); tabLogin.classList.remove('active');
+    title.textContent = 'Create your account';
+    sub.textContent = 'Join HI Restaurant and start ordering.';
+    switchLine.innerHTML = 'Already have an account? <a onclick="switchTab(\'login\')">Login</a>';
+  }
+}
+
+function setInvalid(fieldId, invalid){
+  document.getElementById(fieldId).classList.toggle('invalid', invalid);
+}
+
+// LOGIN validation
+document.getElementById('loginForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  const email = document.getElementById('loginEmail').value.trim();
+  const pass = document.getElementById('loginPass').value;
+  const validEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+  const validPass = pass.length >= 6;
+
+  setInvalid('fLoginEmail', !validEmail);
+  setInvalid('fLoginPass', !validPass);
+
+  if(!validEmail || !validPass){
+    toast('Please fix the highlighted fields', {error:true});
+    return;
+  }
+  toast('Login successful — redirecting…');
+  setTimeout(()=>{ window.location.href = 'index.html'; }, 1200);
+});
+
+// REGISTER validation
+document.getElementById('registerForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  const name = document.getElementById('regName').value.trim();
+  const email = document.getElementById('regEmail').value.trim();
+  const phone = document.getElementById('regPhone').value.trim();
+  const pass = document.getElementById('regPass').value;
+  const cpass = document.getElementById('regCPass').value;
+
+  const validName = name.length >= 3;
+  const validEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+  const validPhone = phone.replace(/\D/g,'').length >= 10;
+  const validPass = pass.length >= 6;
+  const validMatch = pass === cpass && cpass.length > 0;
+
+  setInvalid('fName', !validName);
+  setInvalid('fEmail', !validEmail);
+  setInvalid('fPhone', !validPhone);
+  setInvalid('fPass', !validPass);
+  setInvalid('fCPass', !validMatch);
+
+  if(!validName || !validEmail || !validPhone || !validPass || !validMatch){
+    toast('Please fix the highlighted fields', {error:true});
+    return;
+  }
+  toast('Registration successful — welcome!');
+  setTimeout(()=>{ switchTab('login'); this.reset(); document.getElementById('strengthBar').style.width='0%'; }, 1200);
+});
+
+function checkStrength(){
+  const val = document.getElementById('regPass').value;
+  const bar = document.getElementById('strengthBar');
+  let score = 0;
+  if(val.length >= 6) score++;
+  if(val.length >= 10) score++;
+  if(/[A-Z]/.test(val) && /[0-9]/.test(val)) score++;
+  if(/[^A-Za-z0-9]/.test(val)) score++;
+  const pct = [0,25,55,80,100][score];
+  const colors = ['var(--line)','var(--clay)','#C08A28','#8FA377','var(--green)'];
+  bar.style.width = pct + '%';
+  bar.style.background = colors[score];
+}
+</script>
+</body>
+</html>

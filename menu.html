@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Menu | HI Restaurant</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Work+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+.menu-hero{
+  background:linear-gradient(135deg,var(--espresso),#3a2c1e);color:#F4EADA;padding:64px 0 48px;text-align:center;
+}
+.menu-hero h1{color:#fff}
+.search-bar{
+  max-width:480px;margin:26px auto 0;display:flex;align-items:center;gap:10px;
+  background:rgba(244,234,218,.1);border:1.5px solid rgba(244,234,218,.3);border-radius:999px;padding:6px 6px 6px 20px;
+}
+.search-bar input{
+  flex:1;background:transparent;border:none;color:#F4EADA;font-size:15px;padding:8px 0;
+}
+.search-bar input::placeholder{color:#C9B99C}
+.search-bar input:focus{outline:none}
+.search-bar button{background:var(--gold);color:var(--espresso);border:none;border-radius:999px;padding:9px 20px;font-weight:600;cursor:pointer}
+
+.cat-nav{
+  position:sticky;top:73px;background:var(--cream);z-index:20;border-bottom:1px solid var(--line);
+  display:flex;gap:8px;overflow-x:auto;padding:14px 28px;
+}
+.cat-nav a{
+  flex-shrink:0;font-family:'IBM Plex Mono',monospace;font-size:12.5px;letter-spacing:.05em;text-transform:uppercase;
+  text-decoration:none;color:var(--muted);padding:8px 16px;border-radius:999px;border:1px solid var(--line);
+  transition:all .2s;
+}
+.cat-nav a:hover,.cat-nav a.active{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+
+.category-block{padding:56px 0}
+.category-head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:8px}
+.category-head h2{font-size:30px}
+.category-count{font-family:'IBM Plex Mono',monospace;color:var(--muted);font-size:13px}
+.menu-panel{
+  background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);
+  padding:10px 28px;box-shadow:var(--shadow-sm);
+}
+.dish-thumb{width:56px;height:56px;border-radius:10px;object-fit:cover;flex-shrink:0}
+.ticket-line{gap:14px}
+.no-results{display:none;text-align:center;color:var(--muted);padding:60px 0}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="nav-inner">
+    <a class="brand" href="index.html"><span class="mark">◆</span>HI Restaurant</a>
+    <button class="nav-toggle" onclick="toggleNav()" aria-label="Toggle navigation">☰</button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a class="current" href="menu.html">Menu</a></li>
+      <li><a href="auth.html">Login / Register</a></li>
+      <li><a href="feedback.html">Feedback</a></li>
+    </ul>
+    <a class="nav-cart" href="cart.html">🛒 Cart <span class="badge" id="cartBadge">0</span></a>
+  </div>
+</header>
+
+<section class="menu-hero">
+  <div class="wrap">
+    <span class="eyebrow" style="color:var(--gold)">The full spread</span>
+    <h1 style="font-size:clamp(32px,5vw,50px)">Our Menu</h1>
+    <p style="color:#D9CBB8;max-width:480px;margin:0 auto">Four kitchens, one order. Search below or browse by category.</p>
+    <div class="search-bar">
+      <span style="color:#C9B99C">⌕</span>
+      <input id="search" onkeyup="filterMenu()" placeholder="Search dishes — try “pasta” or “fries”…">
+    </div>
+  </div>
+</section>
+
+<nav class="cat-nav">
+  <a href="#fastfood">Fast Food</a>
+  <a href="#italian">Italian</a>
+  <a href="#thai">Thai</a>
+  <a href="#dessert">Desserts</a>
+</nav>
+
+<div class="wrap">
+
+<section class="category-block" id="fastfood">
+  <div class="category-head"><h2>🍔 Fast Food</h2><span class="category-count">2 items</span></div>
+  <div class="menu-panel">
+    <div class="ticket-line food" data-name="classic smash burger fries">
+      <img class="dish-thumb" src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=200&q=80" alt="Classic Smash Burger">
+      <div>
+        <div class="name">Classic Smash Burger</div>
+        <div class="desc">Double smashed patty, aged cheddar, house sauce, brioche bun</div>
+      </div>
+      <div class="fill"></div>
+      <span class="price">$8.99</span>
+      <button class="add-btn" onclick="addToCart('Classic Smash Burger')" aria-label="Add Classic Smash Burger to cart">+</button>
+    </div>
+    <div class="ticket-line food" data-name="crispy golden fries">
+      <img class="dish-thumb" src="https://images.unsplash.com/photo-1576107232684-1279f390859f?auto=format&fit=crop&w=200&q=80" alt="Crispy Fries">
+      <div>
+        <div class="name">Crispy Golden Fries</div>
+        <div class="desc">Twice-cooked, sea salt, side of house mayo</div>
+      </div>
+      <div class="fill"></div>
+      <span class="price">$4.50</span>
+      <button class="add-btn" onclick="addToCart('Crispy Golden Fries')" aria-label="Add Crispy Golden Fries to cart">+</button>
+    </div>
+  </div>
+</section>
+
+<section class="category-block" id="italian">
+  <div class="category-head"><h2>🍕 Italian</h2><span class="category-count">2 items</span></div>
+  <div class="menu-panel">
+    <div class="ticket-line food" data-name="margherita pizza">
+      <img class="dish-thumb" src="https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=200&q=80" alt="Margherita Pizza">
+      <div>
+        <div class="name">Margherita Pizza</div>
+        <div class="desc">San Marzano tomato, fior di latte, torn basil, olive oil</div>
+      </div>
+      <div class="fill"></div>
+      <span class="price">$12.99</span>
+      <button class="add-btn" onclick="addToCart('Margherita Pizza')" aria-label="Add Margherita Pizza to cart">+</button>
+    </div>
+    <div class="ticket-line food" data-name="pasta al pomodoro">
+      <img class="dish-thumb" src="https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?auto=format&fit=crop&w=200&q=80" alt="Pasta al Pomodoro">
+      <div>
+        <div class="name">Pasta al Pomodoro</div>
+        <div class="desc">Fresh tagliatelle, slow-cooked tomato, basil, parmesan</div>
+      </div>
+      <div class="fill"></div>
+      <span class="price">$10.75</span>
+      <button class="add-btn" onclick="addToCart('Pasta al Pomodoro')" aria-label="Add Pasta al Pomodoro to cart">+</button>
+    </div>
+  </div>
+</section>
+
+<section class="category-block" id="thai">
+  <div class="category-head"><h2>🍜 Thai</h2><span class="category-count">2 items</span></div>
+  <div class="menu-panel">
+    <div class="ticket-line food" data-name="pad thai">
+      <img class="dish-thumb" src="https://images.unsplash.com/photo-1559847844-5315695dadae?auto=format&fit=crop&w=200&q=80" alt="Pad Thai">
+      <div>
+        <div class="name">Pad Thai</div>
+        <div class="desc">Rice noodles, tamarind, crushed peanut, bean sprout, lime</div>
+      </div>
+      <div class="fill"></div>
+      <span class="price">$11.50</span>
+      <button class="add-btn" onclick="addToCart('Pad Thai')" aria-label="Add Pad Thai to cart">+</button>
+    </div>
+    <div class="ticket-line food" data-name="green curry chicken">
+      <img class="dish-thumb" src="https://images.unsplash.com/photo-1455619452474-d2be8b1e70cd?auto=format&fit=crop&w=200&q=80" alt="Green Curry">
+      <div>
+        <div class="name">Green Curry Chicken</div>
+        <div class="desc">Coconut broth, thai basil, bamboo shoot, jasmine rice</div>
+      </div>
+      <div class="fill"></div>
+      <span class="price">$12.25</span>
+      <button class="add-btn" onclick="addToCart('Green Curry Chicken')" aria-label="Add Green Curry Chicken to cart">+</button>
+    </div>
+  </div>
+</section>
+
+<section class="category-block" id="dessert">
+  <div class="category-head"><h2>🍰 Desserts</h2><span class="category-count">2 items</span></div>
+  <div class="menu-panel">
+    <div class="ticket-line food" data-name="molten chocolate lava cake">
+      <img class="dish-thumb" src="https://images.unsplash.com/photo-1551024506-0bccd828d307?auto=format&fit=crop&w=200&q=80" alt="Chocolate Lava Cake">
+      <div>
+        <div class="name">Molten Chocolate Lava Cake</div>
+        <div class="desc">Warm dark chocolate cake, vanilla bean ice cream</div>
+      </div>
+      <div class="fill"></div>
+      <span class="price">$6.50</span>
+      <button class="add-btn" onclick="addToCart('Molten Chocolate Lava Cake')" aria-label="Add Molten Chocolate Lava Cake to cart">+</button>
+    </div>
+    <div class="ticket-line food" data-name="classic tiramisu">
+      <img class="dish-thumb" src="https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?auto=format&fit=crop&w=200&q=80" alt="Tiramisu">
+      <div>
+        <div class="name">Classic Tiramisu</div>
+        <div class="desc">Espresso-soaked ladyfingers, mascarpone, cocoa dust</div>
+      </div>
+      <div class="fill"></div>
+      <span class="price">$6.99</span>
+      <button class="add-btn" onclick="addToCart('Classic Tiramisu')" aria-label="Add Classic Tiramisu to cart">+</button>
+    </div>
+  </div>
+</section>
+
+<div class="no-results" id="noResults">No dishes match your search. Try a different keyword.</div>
+
+</div>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h4>HI Restaurant</h4>
+        <p style="color:#A9967E;font-size:14px">Fast food, Italian, Thai and desserts — cooked fresh, delivered fast.</p>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <a href="index.html">Home</a>
+        <a href="menu.html">Menu</a>
+        <a href="feedback.html">Feedback</a>
+      </div>
+      <div>
+        <h4>Account</h4>
+        <a href="auth.html">Login</a>
+        <a href="auth.html">Register</a>
+        <a href="cart.html">My Cart</a>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <a href="tel:+10000000000">+1 (000) 000-0000</a>
+        <a href="mailto:hello@hirestaurant.com">hello@hirestaurant.com</a>
+      </div>
+    </div>
+    <div class="footer-bottom">© 2026 HI Restaurant. All rights reserved.</div>
+  </div>
+</footer>
+
+<div id="toast-region"></div>
+<script src="common.js"></script>
+<script>
+let cartCount = 0;
+function addToCart(name){
+  cartCount++;
+  document.getElementById('cartBadge').textContent = cartCount;
+  toast(name + ' added to cart');
+}
+function filterMenu(){
+  const v = document.getElementById('search').value.toLowerCase().trim();
+  let visibleAny = false;
+  document.querySelectorAll('.category-block').forEach(block=>{
+    let anyInBlock = false;
+    block.querySelectorAll('.ticket-line.food').forEach(item=>{
+      const match = item.dataset.name.includes(v);
+      item.style.display = match ? 'flex' : 'none';
+      if(match){anyInBlock = true; visibleAny = true;}
+    });
+    block.style.display = anyInBlock ? '' : 'none';
+  });
+  document.getElementById('noResults').style.display = visibleAny ? 'none' : 'block';
+}
+</script>
+</body>
+</html>

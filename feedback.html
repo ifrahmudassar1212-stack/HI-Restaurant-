@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Feedback | HI Restaurant</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Work+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+.fb-shell{min-height:calc(100vh - 73px);display:flex;align-items:center;justify-content:center;padding:50px 20px}
+.fb-card{width:100%;max-width:560px;background:var(--paper);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);padding:40px 38px}
+.fb-card h1{text-align:center;font-size:28px}
+.fb-sub{text-align:center;color:var(--muted);font-size:14.5px;margin-bottom:28px}
+.stars{display:flex;flex-direction:row-reverse;justify-content:flex-end;gap:2px}
+.stars input{display:none}
+.stars label{font-size:30px;color:#DDD0BB;cursor:pointer;transition:color .15s}
+.stars input:checked ~ label,.stars label:hover,.stars label:hover ~ label{color:var(--gold)}
+.rating-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.confirm{
+  display:none;margin-top:20px;padding:16px 18px;background:rgba(60,90,69,.1);border:1px solid rgba(60,90,69,.3);
+  border-radius:12px;color:var(--green);font-size:14.5px;text-align:center;font-weight:600;
+}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="nav-inner">
+    <a class="brand" href="index.html"><span class="mark">◆</span>HI Restaurant</a>
+    <button class="nav-toggle" onclick="toggleNav()" aria-label="Toggle navigation">☰</button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="menu.html">Menu</a></li>
+      <li><a href="auth.html">Login / Register</a></li>
+      <li><a class="current" href="feedback.html">Feedback</a></li>
+    </ul>
+    <a class="nav-cart" href="cart.html">🛒 Cart <span class="badge" id="cartBadge">0</span></a>
+  </div>
+</header>
+
+<div class="fb-shell">
+  <div class="fb-card">
+    <span class="eyebrow center" style="display:block">Tell us how we did</span>
+    <h1>Customer Feedback</h1>
+    <p class="fb-sub">Your notes help every kitchen on our team get better.</p>
+
+    <form id="f" novalidate>
+      <div class="field" id="fName">
+        <label for="n">Name</label>
+        <input id="n" required>
+        <div class="field-error">Please enter your name.</div>
+      </div>
+      <div class="field" id="fEmail">
+        <label for="e">Email</label>
+        <input id="e" type="email" required>
+        <div class="field-error">Please enter a valid email address.</div>
+      </div>
+
+      <div class="rating-row"><label style="margin:0;font-weight:600;font-size:13.5px">Food Rating</label></div>
+      <div class="stars" style="margin-bottom:18px">
+        <input type="radio" id="f5" name="food" value="5"><label for="f5">★</label>
+        <input type="radio" id="f4" name="food" value="4"><label for="f4">★</label>
+        <input type="radio" id="f3" name="food" value="3"><label for="f3">★</label>
+        <input type="radio" id="f2" name="food" value="2"><label for="f2">★</label>
+        <input type="radio" id="f1" name="food" value="1"><label for="f1">★</label>
+      </div>
+
+      <div class="rating-row"><label style="margin:0;font-weight:600;font-size:13.5px">Service Rating</label></div>
+      <div class="stars" style="margin-bottom:18px">
+        <input type="radio" id="s5" name="service" value="5"><label for="s5">★</label>
+        <input type="radio" id="s4" name="service" value="4"><label for="s4">★</label>
+        <input type="radio" id="s3" name="service" value="3"><label for="s3">★</label>
+        <input type="radio" id="s2" name="service" value="2"><label for="s2">★</label>
+        <input type="radio" id="s1" name="service" value="1"><label for="s1">★</label>
+      </div>
+
+      <div class="field">
+        <label for="c">Comments</label>
+        <textarea id="c" placeholder="Share your experience..."></textarea>
+      </div>
+
+      <button class="btn btn-primary btn-block" type="submit">Submit Feedback</button>
+      <div class="confirm" id="msg">🎉 Thank you! Your feedback has been submitted successfully.</div>
+    </form>
+
+    <p style="text-align:center;margin-top:20px;font-size:14px"><a href="index.html" style="color:var(--muted);text-decoration:none">← Back to Home</a></p>
+  </div>
+</div>
+
+<div id="toast-region"></div>
+<script src="common.js"></script>
+<script>
+document.getElementById('f').onsubmit = function(ev){
+  ev.preventDefault();
+  const name = document.getElementById('n').value.trim();
+  const email = document.getElementById('e').value.trim();
+  const validEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+  const foodOk = document.querySelector('input[name=food]:checked');
+  const serviceOk = document.querySelector('input[name=service]:checked');
+
+  document.getElementById('fName').classList.toggle('invalid', name.length === 0);
+  document.getElementById('fEmail').classList.toggle('invalid', !validEmail);
+
+  if(name.length === 0 || !validEmail){
+    toast('Please fill in your name and a valid email', {error:true});
+    return;
+  }
+  if(!foodOk || !serviceOk){
+    toast('Please select both a food and service rating', {error:true});
+    return;
+  }
+
+  document.getElementById('msg').style.display = 'block';
+  this.reset();
+  document.getElementById('fName').classList.remove('invalid');
+  document.getElementById('fEmail').classList.remove('invalid');
+};
+</script>
+</body>
+</html>
